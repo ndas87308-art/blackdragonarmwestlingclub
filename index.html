@@ -1,2 +1,54 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Black Dragon Admin — Dashboard</title><link rel="stylesheet" href="css/admin.css"></head><body><div class="admin-shell"><aside class="side"><div class="side-brand">BLACK DRAGON<span>ARMWRESTLING CLUB · ADMIN</span></div><a class="active" href="index.html">Dashboard</a><a class="" href="athletes.html">Athletes</a><a class="" href="events.html">Events</a><a class="" href="announcements.html">Announcements</a><a class="" href="podium.html">Podium</a><a class="" href="gallery.html">Gallery</a><a class="" href="messages.html">Messages</a><a class="" href="login-activity.html">Login Activity</a><a class="" href="settings.html">Settings</a><a class="back" href="../index.html">← View website</a><a href="#" data-logout>Logout</a></aside><main class="admin-main"><div class="topline"><p class="eyebrow">Admin workspace</p><button class="side-toggle">☰</button></div><h1 class="title">Dashboard.</h1><p class="admin-note" data-admin-status>Checking admin access…</p><section class="stats"><article class="stat"><span>Athletes</span><strong id="count-athletes">—</strong></article><article class="stat"><span>Events</span><strong id="count-events">—</strong></article><article class="stat"><span>Podium</span><strong id="count-podium">—</strong></article><article class="stat"><span>Messages</span><strong id="count-messages">—</strong></article></section><section class="panel quick-panel"><h2>Publish something real.</h2><p class="sub">These shortcuts create content that appears on the public website after saving.</p><div class="quick-actions"><a class="action" href="events.html">⚡ Add competition</a><a class="action" href="athletes.html">💪 Add athlete</a><a class="action" href="gallery.html">📸 Upload photo</a><a class="action" href="announcements.html">📢 Post announcement</a><a class="action" href="podium.html">🏆 Add result</a><a class="action alt" href="settings.html">⚙ Club settings</a></div></section>
-<section class="panel"><h2>Club control center</h2><p class="sub">Everything visible on the Armwrestling Club website can be managed here. Content and compressed admin-uploaded images are stored in Firestore; Firebase Storage is not required.</p><div class="empty"><b>BLACK DRAGON</b><p>Add athletes, events, announcements, podium results and gallery images from the admin menu.</p></div></section></main></div><script type="module" src="js/admin.js"></script><script type="module" src="../js/global-effects.js"></script></body></html>
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Home — Black Dragon Armwrestling Club</title><meta name="description" content="Black Dragon Armwrestling Club — Train. Compete. Conquer.">
+<link rel="stylesheet" href="css/style.css"></head><body>
+<header class="site-header">
+  <div class="container nav">
+    <a class="logo" href="index.html"><span class="logo-mark">BD</span><span>BLACK DRAGON<small>ARMWRESTLING CLUB</small></span></a>
+    <nav class="navlinks">
+      <a href="index.html">Home</a><a href="about.html">About</a><a href="athletes.html">Athletes</a>
+      <a href="events.html">Events</a><a href="gallery.html">Gallery</a><a href="training.html">Training</a><a href="contact.html" class="btn">Join the Club</a>
+    <span class="auth-static"><a href="login.html" class="nav-auth login-nav">LOGIN</a><a href="signup.html" class="nav-auth signup-nav">SIGN UP</a><a href="admin/login.html" class="nav-auth admin-nav">⚡ ADMIN</a></span><span class="auth-slot" data-auth-slot></span></nav>
+    <button class="menu" aria-label="Open menu">☰</button>
+  </div>
+  <nav class="mobile-panel"><div class="mobile-auth-static"><a href="login.html">LOGIN</a><a href="signup.html">SIGN UP</a><a href="admin/login.html">⚡ ADMIN</a></div>
+    <a href="index.html">Home</a><a href="about.html">About</a><a href="athletes.html">Athletes</a><a href="events.html">Events</a><a href="gallery.html">Gallery</a><a href="training.html">Training</a><a href="contact.html">Join the Club</a>
+  <span class="auth-slot mobile-auth" data-auth-slot></span></nav>
+</header>
+
+<main>
+<section class="hero">
+  <div class="hero-media hero-empty" data-hero-image aria-hidden="true"></div>
+  <div class="dragon-aura" aria-hidden="true"></div><img class="dragon-mascot" src="assets/dragon-mascot.svg" alt=""><div class="hero-sparks" aria-hidden="true"></div><div class="container hero-content">
+    <div class="kicker">Black Dragon Armwrestling Club</div>
+    <h1>TRAIN.<br><span>COMPETE.</span><br>CONQUER.</h1>
+    <p class="lead" data-club-intro>A serious home for armwrestlers. Train with purpose, build real strength and step to the table ready.</p>
+    <div class="actions"><a class="btn" href="contact.html">Join the Club</a><a class="btn alt" href="athletes.html">Meet the Athletes</a><a class="btn danger-outline" href="login.html">LOGIN / ACCOUNT</a><a class="btn danger-outline" href="admin/login.html">⚡ ADMIN CONTROL</a></div>
+  </div>
+</section>
+<div class="container">
+  <div class="stats">
+    <div class="stat"><strong id="stat-athletes">—</strong><span>Athletes</span></div>
+    <div class="stat"><strong id="stat-events">—</strong><span>Events</span></div>
+    <div class="stat"><strong id="stat-podium">—</strong><span>Podium Results</span></div>
+    <div class="stat"><strong id="stat-gallery">—</strong><span>Gallery</span></div>
+  </div>
+</div>
+<section><div class="container">
+  <div class="section-head"><div><div class="kicker">The roster</div><h2>MEET THE <span>DRAGONS.</span></h2></div><a class="btn alt" href="athletes.html">Full roster</a></div>
+  <div id="home-athletes" class="grid grid-3"></div>
+</div></section>
+<section class="dark"><div class="container">
+  <div class="section-head"><div><div class="kicker">Competition calendar</div><h2>UP NEXT.</h2></div><a class="btn alt" href="events.html">All events</a></div>
+  <div id="home-events" class="grid"></div>
+</div></section>
+<section><div class="container card card-pad"><div class="section-head"><div><div class="kicker">Ready?</div><h2>STEP TO THE TABLE.</h2></div><a class="btn" href="contact.html">Join the Club</a></div><p class="muted" data-tagline>TRAIN. COMPETE. CONQUER.</p></div></section>
+</main>
+<footer class="footer"><div class="container footer-inner">
+  <span>© 2026 Black Dragon Armwrestling Club</span>
+  <span>Train. Compete. Conquer.</span>
+  <span><a href="contact.html">Contact the club</a></span>
+</div></footer>
+<script src="js/main.js"></script>
+<script type="module" src="js/site-data.js"></script>
+<script type="module" src="js/home.js"></script><script type="module" src="js/auth-ui.js"></script><script type="module" src="js/global-effects.js"></script></body></html>
