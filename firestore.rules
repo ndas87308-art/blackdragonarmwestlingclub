@@ -1,0 +1,40 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function signedIn() { return request.auth != null; }
+    function admin() { return signedIn() && request.auth.token.admin == true; }
+    function publishedOrAdmin() { return admin() || resource.data.published == true; }
+
+    match /users/{userId} {
+      allow read: if admin() || (signedIn() && request.auth.uid == userId);
+      allow create, update: if signedIn() && request.auth.uid == userId
+        && request.resource.data.uid == userId
+        && request.resource.data.email == request.auth.token.email;
+      allow delete: if admin();
+    }
+    match /loginActivity/{userId} {
+      allow read: if admin() || (signedIn() && request.auth.uid == userId);
+      allow create, update: if admin() || (signedIn() && request.auth.uid == userId
+        && request.resource.data.uid == userId
+        && request.resource.data.email == request.auth.token.email);
+      allow delete: if admin();
+    }
+    match /armSettings/{id} {
+      allow read: if true;
+      allow create, update, delete: if admin();
+    }
+    match /armAthletes/{id} { allow read: if publishedOrAdmin(); allow create, update, delete: if admin(); }
+    match /armEvents/{id} { allow read: if publishedOrAdmin(); allow create, update, delete: if admin(); }
+    match /armAnnouncements/{id} { allow read: if publishedOrAdmin(); allow create, update, delete: if admin(); }
+    match /armPodium/{id} { allow read: if publishedOrAdmin(); allow create, update, delete: if admin(); }
+    match /armGallery/{id} { allow read: if publishedOrAdmin(); allow create, update, delete: if admin(); }
+    match /armMessages/{id} {
+      allow create: if request.resource.data.keys().hasOnly(['name', 'email', 'message', 'status', 'createdAt'])
+        && request.resource.data.name is string && request.resource.data.name.size() > 0 && request.resource.data.name.size() <= 120
+        && request.resource.data.email is string && request.resource.data.email.size() > 0 && request.resource.data.email.size() <= 254
+        && request.resource.data.message is string && request.resource.data.message.size() > 0 && request.resource.data.message.size() <= 4000
+        && request.resource.data.status == 'New';
+      allow read, update, delete: if admin();
+    }
+  }
+}

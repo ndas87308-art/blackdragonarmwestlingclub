@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Home — Black Dragon Armwrestling Club</title><meta name="description" content="Black Dragon Armwrestling Club — Train. Compete. Conquer.">
+<link rel="stylesheet" href="css/style.css"></head><body>
+<header class="site-header">
+  <div class="container nav">
+    <a class="logo" href="index.html"><span class="logo-mark">BD</span><span>BLACK DRAGON<small>ARMWRESTLING CLUB</small></span></a>
+    <nav class="navlinks">
+      <a href="index.html">Home</a><a href="about.html">About</a><a href="athletes.html">Athletes</a>
+      <a href="events.html">Events</a><a href="gallery.html">Gallery</a><a href="training.html">Training</a><a href="contact.html" class="btn">Join the Club</a>
+    <span class="auth-static"><a href="login.html" class="nav-auth login-nav">LOGIN</a><a href="signup.html" class="nav-auth signup-nav">SIGN UP</a><a href="admin/login.html" class="nav-auth admin-nav">⚡ ADMIN</a></span><span class="auth-slot" data-auth-slot></span></nav>
+    <button class="menu" aria-label="Open menu">☰</button>
+  </div>
+  <nav class="mobile-panel"><div class="mobile-auth-static"><a href="login.html">LOGIN</a><a href="signup.html">SIGN UP</a><a href="admin/login.html">⚡ ADMIN</a></div>
+    <a href="index.html">Home</a><a href="about.html">About</a><a href="athletes.html">Athletes</a><a href="events.html">Events</a><a href="gallery.html">Gallery</a><a href="training.html">Training</a><a href="contact.html">Join the Club</a>
+  <span class="auth-slot mobile-auth" data-auth-slot></span></nav>
+</header>
+
+<main>
+<section class="hero">
+  <div class="hero-media hero-empty" data-hero-image aria-hidden="true"></div>
+  <div class="dragon-aura" aria-hidden="true"></div><img class="dragon-mascot" src="assets/dragon-mascot.svg" alt=""><div class="hero-sparks" aria-hidden="true"></div><div class="container hero-content">
+    <div class="kicker">Black Dragon Armwrestling Club</div>
+    <h1>TRAIN.<br><span>COMPETE.</span><br>CONQUER.</h1>
+    <p class="lead" data-club-intro>A serious home for armwrestlers. Train with purpose, build real strength and step to the table ready.</p>
+    <div class="actions"><a class="btn" href="contact.html">Join the Club</a><a class="btn alt" href="athletes.html">Meet the Athletes</a><a class="btn danger-outline" href="login.html">LOGIN / ACCOUNT</a><a class="btn danger-outline" href="admin/login.html">⚡ ADMIN CONTROL</a></div>
+  </div>
+</section>
+<div class="container">
+  <div class="stats">
+    <div class="stat"><strong id="stat-athletes">—</strong><span>Athletes</span></div>
+    <div class="stat"><strong id="stat-events">—</strong><span>Events</span></div>
+    <div class="stat"><strong id="stat-podium">—</strong><span>Podium Results</span></div>
+    <div class="stat"><strong id="stat-gallery">—</strong><span>Gallery</span></div>
+  </div>
+</div>
+<section><div class="container">
+  <div class="section-head"><div><div class="kicker">The roster</div><h2>MEET THE <span>DRAGONS.</span></h2></div><a class="btn alt" href="athletes.html">Full roster</a></div>
+  <div id="home-athletes" class="grid grid-3"></div>
+</div></section>
+<section class="dark"><div class="container">
+  <div class="section-head"><div><div class="kicker">Competition calendar</div><h2>UP NEXT.</h2></div><a class="btn alt" href="events.html">All events</a></div>
+  <div id="home-events" class="grid"></div>
+</div></section>
+<section><div class="container card card-pad"><div class="section-head"><div><div class="kicker">Ready?</div><h2>STEP TO THE TABLE.</h2></div><a class="btn" href="contact.html">Join the Club</a></div><p class="muted" data-tagline>TRAIN. COMPETE. CONQUER.</p></div></section>
+</main>
+<footer class="footer"><div class="container footer-inner">
+  <span>© 2026 Black Dragon Armwrestling Club</span>
+  <span>Train. Compete. Conquer.</span>
+  <span><a href="contact.html">Contact the club</a></span>
+</div></footer>
+<script src="js/main.js"></script>
+<script type="module" src="js/site-data.js"></script>
+<script type="module" src="js/home.js"></script><script type="module" src="js/auth-ui.js"></script><script type="module" src="js/global-effects.js"></script></body></html>
